@@ -60,12 +60,11 @@ impl ProfilerClient {
 
     /// Start reading profiling data from game (non-blocking)
     pub fn start_reading(&self) {
-        if let Ok(mut running) = self.is_running.lock() {
-            if !*running {
+        if let Ok(mut running) = self.is_running.lock()
+            && !*running {
                 *running = true;
                 self.spawn_reader_thread();
             }
-        }
     }
 
     /// Stop reading
@@ -192,7 +191,7 @@ impl ProfilerClient {
         use std::os::unix::net::UnixStream;
 
         loop {
-            if !running.lock().unwrap_or_else(|e| e.into_inner()).clone() {
+            if !*running.lock().unwrap_or_else(|e| e.into_inner()) {
                 break;
             }
 
@@ -202,12 +201,12 @@ impl ProfilerClient {
                 let reader = BufReader::new(stream);
 
                 for line in reader.lines() {
-                    if !running.lock().unwrap_or_else(|e| e.into_inner()).clone() {
+                    if !*running.lock().unwrap_or_else(|e| e.into_inner()) {
                         break;
                     }
 
-                    if let Ok(line_str) = line {
-                        if let Ok(frame) = serde_json::from_str::<ProfileFrame>(&line_str) {
+                    if let Ok(line_str) = line
+                        && let Ok(frame) = serde_json::from_str::<ProfileFrame>(&line_str) {
                             if let Ok(mut f) = frames.lock() {
                                 f.push(frame.clone());
                             }
@@ -218,7 +217,6 @@ impl ProfilerClient {
                                 Self::update_stats(&mut s, &frame);
                             }
                         }
-                    }
                 }
             }
 
@@ -440,8 +438,8 @@ mod tests {
         // Server: simulate game writing frames
         let socket_path_clone = socket_path.clone();
         let server = thread::spawn(move || {
-            if let Ok(listener) = UnixListener::bind(&socket_path_clone) {
-                if let Ok((mut stream, _)) = listener.accept() {
+            if let Ok(listener) = UnixListener::bind(&socket_path_clone)
+                && let Ok((mut stream, _)) = listener.accept() {
                     // Write first frame
                     let frame1 = ProfileFrame {
                         timestamp_ms: 1,
@@ -458,7 +456,6 @@ mod tests {
                         let _ = stream.write_all(format!("{}\n", json).as_bytes());
                     }
                 }
-            }
         });
 
         thread::sleep(Duration::from_millis(100));
@@ -469,13 +466,12 @@ mod tests {
             let mut received = false;
 
             for line in reader.lines().take(1) {
-                if let Ok(line_str) = line {
-                    if let Ok(frame) = serde_json::from_str::<ProfileFrame>(&line_str) {
+                if let Ok(line_str) = line
+                    && let Ok(frame) = serde_json::from_str::<ProfileFrame>(&line_str) {
                         assert_eq!(frame.fps, 60.0);
                         assert_eq!(frame.gpu_load_percent, 75.0);
                         received = true;
                     }
-                }
             }
 
             assert!(received, "Failed to receive frame over Unix socket");

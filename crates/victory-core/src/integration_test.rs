@@ -16,8 +16,8 @@ fn test_game_to_launcher_pipeline() {
     // Server: simulate game writing frames
     let socket_path_clone = socket_path.clone();
     let server = thread::spawn(move || {
-        if let Ok(listener) = UnixListener::bind(&socket_path_clone) {
-            if let Ok((mut stream, _)) = listener.accept() {
+        if let Ok(listener) = UnixListener::bind(&socket_path_clone)
+            && let Ok((mut stream, _)) = listener.accept() {
                 for i in 0..3 {
                     let frame = ProfileFrame {
                         timestamp_ms: 1700000000000 + (i * 16) as u64,
@@ -38,7 +38,6 @@ fn test_game_to_launcher_pipeline() {
                     thread::sleep(Duration::from_millis(10));
                 }
             }
-        }
     });
 
     thread::sleep(Duration::from_millis(50));
@@ -50,8 +49,8 @@ fn test_game_to_launcher_pipeline() {
         let mut frame_count = 0;
 
         for line in reader.lines().take(3) {
-            if let Ok(line_str) = line {
-                if let Ok(frame) = serde_json::from_str::<ProfileFrame>(&line_str) {
+            if let Ok(line_str) = line
+                && let Ok(frame) = serde_json::from_str::<ProfileFrame>(&line_str) {
                     assert!(frame.fps > 0.0);
                     assert!(frame.gpu_load_percent >= 0.0 && frame.gpu_load_percent <= 100.0);
                     assert!(frame.vram_used_mb <= frame.vram_total_mb);
@@ -59,7 +58,6 @@ fn test_game_to_launcher_pipeline() {
                     ProfilerClient::update_stats(&mut stats, &frame);
                     frame_count += 1;
                 }
-            }
         }
 
         assert_eq!(frame_count, 3);

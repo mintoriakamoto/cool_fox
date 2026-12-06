@@ -3,8 +3,6 @@
 
 use victory_core::{ProfileFrame, session_persistence, session_analysis};
 use anyhow::Result;
-use std::thread;
-use std::time::Duration;
 
 fn main() -> Result<()> {
     println!("╔════════════════════════════════════════════════════════════╗");

@@ -1,7 +1,7 @@
 //! Victory Profile CLI - Working profiling command-line tool
 //! Independent of shader translation (no broken dependencies)
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use victory_core::{session_persistence, session_analysis};
 use anyhow::Result;
 use clap::{Parser, Subcommand};
@@ -133,10 +133,10 @@ fn cmd_recent() -> Result<()> {
         return Ok(());
     }
 
-    cmd_analyze(&"1".to_string())
+    cmd_analyze("1")
 }
 
-fn cmd_export(input: &PathBuf, output: &PathBuf) -> Result<()> {
+fn cmd_export(input: &Path, output: &Path) -> Result<()> {
     let frames = session_persistence::load_session(input)?;
 
     let csv_header = "timestamp_ms,fps,gpu_load_percent,vram_used_mb,vram_total_mb,cpu_load_percent,gpu_temp_celsius,frame_time_ms\n";

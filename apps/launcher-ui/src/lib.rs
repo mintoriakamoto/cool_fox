@@ -1,7 +1,7 @@
 //! Launcher UI library: session browsing and analysis
 
 use std::path::{Path, PathBuf};
-use victory_core::{session_persistence, session_analysis, ProfileFrame};
+use victory_core::{session_persistence, session_analysis};
 use anyhow::Result;
 
 pub struct SessionBrowser;

@@ -79,7 +79,6 @@ pub fn list_sessions() -> std::io::Result<Vec<PathBuf>> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use crate::ProfileFrame;
 
     #[test]

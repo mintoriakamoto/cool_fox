@@ -1,6 +1,5 @@
 //! Launcher UI CLI: Browse and analyze profiling sessions
 
-use std::path::PathBuf;
 use launcher_ui::SessionBrowser;
 use anyhow::Result;
 

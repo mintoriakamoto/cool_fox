@@ -93,8 +93,8 @@ sets vkd3d-proton tuning (`VKD3D_SHADER_CACHE_SIZE` to 32× texture stage, `VKD3
 warns if swap < 16 GB, VRAM < 16 GB, or no NVIDIA card is found. Any VICTORY_* or VKD3D_* you export wins.
 Tested with stubbed `nvidia-smi`; not run on the machine.
 
-### Windows: `Play-VIctory.cmd` or `powershell -ExecutionPolicy Bypass -File Play-VIctory.ps1 --print-env`
-PowerShell auto-tuner reads GPU from Win32_VideoController (or `nvidia-smi` if installed/available), VRAM, PCIe specs,
-and system RAM. Same logic as Linux: calculates texture and DirectStorage staging, enables all Belobug ports
-(except PORT_CBV), sets VICTORY_NO_FMA for CMP cards if present, warns on low VRAM/paging. The .cmd wrapper
-passes through to the .ps1 script; use either. `--print-env` shows choices without running the game.
+### Windows: `Play-VIctory.cmd pareto-residency`
+The launcher from `main`: it sets a fixed list of `VICTORY_*` defaults, selects the Series S profile and runs the
+title from `VICTORY_GAME_DIR`. It does not read the PC's specifications. A spec-aware PowerShell launcher
+(`Play-VIctory.ps1`) was added and later removed on this branch; it is in history at `0aed8f0` and was never run
+on Windows.

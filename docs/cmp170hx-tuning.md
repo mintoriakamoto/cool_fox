@@ -24,7 +24,7 @@ Both launchers now read your system specs and auto-compute:
 
 **Files:**
 - `victory-linux --print-env` (Linux)
-- `Play-VIctory.ps1 --print-env` or `Play-VIctory.cmd` (Windows)
+- `Play-VIctory.cmd pareto-residency` (Windows; fixed settings, no `--print-env`)
 
 ### CPU-Side Optimizations
 - `VICTORY_UPLOAD_AHEAD=1`: Queue texture uploads ahead of GPU work

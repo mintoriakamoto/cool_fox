@@ -5,7 +5,7 @@
 - ✅ Frame-by-frame profiling pipeline complete
 - ✅ IPC transport (Unix sockets on Linux, named pipes on Windows)
 - ✅ Debug output: metrics written to `/tmp/victory-overlay.txt` per frame
-- ❌ **D3D12 rendering: metrics NOT rendered in-game**
+- ❌ **D3D12 rendering: `crates/victory-gpu/src/d3d12_overlay.rs` is written but has never run on Windows or drawn on a GPU**
 
 ## Architecture
 

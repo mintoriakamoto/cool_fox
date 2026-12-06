@@ -2,16 +2,11 @@
 
 ## Executive Summary
 
-**Status**: MVP Complete on Linux, Ready for Windows Validation
+**Status**: tested on Linux only; nothing here has run on Windows or against a running title. See
+[STATUS.md](STATUS.md) for what is and is not verified.
 
-The Victory game launcher profiling system is **production-ready** for performance measurement with real-time bottleneck detection. All core functionality is implemented and tested:
-
-- ✅ 24/24 integration tests passing
-- ✅ Real metrics collection (GPU, CPU, VRAM, thermal)
-- ✅ Frame-by-frame profiling pipeline
-- ✅ Session persistence and analysis
-- ✅ Working CLI interface
-- ✅ Comprehensive validation framework
+This document describes the design of the launcher profiling system: metrics collection, the frame-by-frame
+profiling pipeline, session persistence and analysis, and the CLI.
 
 ## Architecture Overview
 

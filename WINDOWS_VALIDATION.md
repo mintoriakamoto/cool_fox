@@ -135,4 +135,4 @@ When run on Windows with CMP 170HX:
 
 ---
 
-**Status:** Infrastructure complete, ready for Windows validation.
+**Status:** none of the steps above have been run on Windows yet. See [STATUS.md](STATUS.md).

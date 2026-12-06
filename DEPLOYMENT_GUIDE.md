@@ -2,15 +2,16 @@
 
 ## Current Status
 
-✅ **Linux Complete**: Core profiling system fully functional
+**Linux**: the profiling system is covered by unit and integration tests with synthetic frames, not a running
+title (see [STATUS.md](STATUS.md))
 - Metrics collection: GPU (nvidia-smi), CPU (/proc/stat), VRAM, temperature
 - IPC transport: Unix sockets with JSON-newline protocol
 - Session persistence: ~/.local/share/launcher/profiles/
 - Analysis engine: Bottleneck detection & recommendations
 - CLI tool: `victory-profile` for session browsing/analysis
-- Tests: 24/24 passing in release mode
+- Tests: run `cargo test --workspace`
 
-⏳ **Windows Ready for Validation**: Code implemented, needs platform testing
+**Windows**: code written, never built into a running title or run on Windows
 - GetSystemTimes API for CPU metrics
 - Named pipes for IPC (\\.\pipe\victory-game-[PID])
 - nvidia-smi GPU metrics (CMP 170HX)

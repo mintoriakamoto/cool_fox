@@ -115,7 +115,7 @@ test_step "Linux validation script exists" "[ -f validate_linux_comprehensive.sh
 # 13. Test documentation
 test_step "Windows validation checklist exists" "[ -f WINDOWS_VALIDATION_CHECKLIST.md ]"
 test_step "D3D12 overlay integration guide exists" "[ -f D3D12_OVERLAY_INTEGRATION.md ]"
-test_step "Honest status document exists" "[ -f HONEST_STATUS.md ]"
+test_step "Status document exists" "[ -f STATUS.md ]"
 
 # 14. Verify D3D12 overlay has real API calls
 test_step "D3D12 overlay has DirectWrite API calls" "

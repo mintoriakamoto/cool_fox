@@ -27,7 +27,7 @@ check "[ -f run_full_validation.ps1 ]" "PowerShell validation script"
 check "[ -f validate_linux_comprehensive.sh ]" "Linux validation script"
 check "[ -f WINDOWS_VALIDATION_CHECKLIST.md ]" "Validation documentation"
 check "[ -f D3D12_OVERLAY_INTEGRATION.md ]" "D3D12 implementation guide"
-check "[ -f HONEST_STATUS.md ]" "Status assessment"
+check "[ -f STATUS.md ]" "Status assessment"
 
 echo ""
 echo "Passed: $PASSED ✅"

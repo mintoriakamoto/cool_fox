@@ -235,14 +235,21 @@ mod tests {
             last_played: None,
         };
 
-        let session = GameSession {
-            process: unsafe { std::mem::zeroed() },  // Unsafe for testing only
+        let process = Command::new(std::env::current_exe().unwrap())
+            .arg("--list")
+            .stdout(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+
+        let mut session = GameSession {
+            process,
             metadata: game,
             started_at: Instant::now(),
             profiler: ProfilerClient::new(0),
         };
 
-        let duration = session.duration_seconds();
-        assert!(duration >= 0);
+        assert!(session.duration_seconds() < 60);
+        assert!(session.total_playtime_hours() >= 10.0);
+        session.process.wait().unwrap();
     }
 }

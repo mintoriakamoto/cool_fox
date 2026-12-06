@@ -5,7 +5,8 @@ what had been verified.
 
 ## Verified on Linux only
 
-- The workspace builds and its tests run with `cargo test --workspace`.
+- The workspace builds and `cargo test --workspace` passes (499 passed, 8 ignored,
+  2026-12-06).
 - The profiler pipeline (frame ring buffer, JSON-newline IPC over Unix sockets,
   session save/load, bottleneck classification) is covered by those tests.
 - The game simulation tests in `crates/victory-gpu/tests/game_simulation.rs`
